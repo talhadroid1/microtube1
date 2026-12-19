@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroTube Official Policies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary-color:#ff0033;--primary-hover:#d9002b;--bg-color:#f4f6f9;--card-bg:#ffffff;--text-main:#1e293b;--text-muted:#64748b;--border-color:#e2e8f0;--shadow:0 4px 20px rgba(0,0,0,0.05)}
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;-ms-user-select:none;user-select:none}
+        textarea,input{-webkit-user-select:text;-ms-user-select:text;user-select:text}
+        body{font-family:'Inter','Hind Siliguri','Noto Sans Devanagari','Noto Sans SC','Noto Naskh Arabic','Noto Sans JP','Noto Sans KR',sans-serif;background-color:var(--bg-color);color:var(--text-main);line-height:1.65}
+
+        /* Header - Fixed at top only (does NOT stick when scrolling down) */
+        header{background-color:var(--card-bg);border-bottom:1px solid var(--border-color);position:static;box-shadow:0 2px 10px rgba(0,0,0,0.03);z-index:100}
+        .nav-container{max-width:1050px;margin:0 auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+        .brand{display:flex;align-items:center;gap:10px}
+        .logo-icon{width:36px;height:36px;background-color:var(--primary-color);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
+        .brand-text h1{font-size:1.35rem;font-weight:700;color:var(--text-main);letter-spacing:-0.5px}
+
+        /* Custom Searchable Dropdown */
+        .custom-lang-wrapper{position:relative;display:inline-block}
+        .lang-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;background-color:var(--bg-color);border:1px solid var(--border-color);border-radius:8px;padding:9px 14px;font-size:.92rem;font-weight:600;color:var(--text-main);font-family:inherit;cursor:pointer;min-width:215px;transition:all .2s ease}
+        .lang-trigger:hover,.lang-trigger.open{border-color:var(--primary-color);background-color:#fff}
+        .lang-trigger .arrow{font-size:0.75rem;color:var(--text-muted);transition:transform .2s ease}
+        .lang-trigger.open .arrow{transform:rotate(180deg)}
+
+        .lang-dropdown-menu{position:absolute;top:calc(100% + 6px);right:0;width:270px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.12);z-index:999;display:none;overflow:hidden}
+        html[dir="rtl"] .lang-dropdown-menu{right:auto;left:0}
+        .lang-dropdown-menu.show{display:block}
+
+        .lang-search-box{padding:10px;border-bottom:1px solid var(--border-color);background:#f8fafc}
+        .lang-search-input{width:100%;padding:8px 12px;border:1px solid var(--border-color);border-radius:6px;font-size:.88rem;font-family:inherit;outline:none;background:#fff;color:var(--text-main)}
+        .lang-search-input:focus{border-color:var(--primary-color)}
+
+        .lang-list{max-height:240px;overflow-y:auto;list-style:none;padding:6px 0}
+        .lang-list::-webkit-scrollbar{width:6px}
+        .lang-list::-webkit-scrollbar-track{background:#f1f5f9}
+        .lang-list::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+        .lang-list::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+
+        .lang-item{padding:9px 14px;font-size:.9rem;font-weight:500;color:var(--text-main);cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .15s}
+        .lang-item:hover{background-color:#f1f5f9}
+        .lang-item.active{background-color:rgba(255,0,51,0.08);color:var(--primary-color);font-weight:700}
+        .lang-empty{padding:14px;text-align:center;font-size:.88rem;color:var(--text-muted);display:none}
+
+        .hero{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);color:#fff;text-align:center;padding:50px 20px;margin-bottom:30px}
+        .hero h2{font-size:2.2rem;font-weight:700;margin-bottom:8px}
+        .hero .author-badge{display:inline-block;background:rgba(255,255,255,0.12);padding:4px 14px;border-radius:20px;font-size:.9rem;color:#cbd5e1;margin-top:5px}
+        .quick-nav{max-width:950px;margin:0 auto 25px auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        .quick-nav a{text-decoration:none;background:var(--card-bg);color:var(--text-main);padding:8px 16px;border-radius:20px;font-size:.88rem;font-weight:500;border:1px solid var(--border-color);transition:all .2s ease}
+        .quick-nav a:hover{border-color:var(--primary-color);color:var(--primary-color);transform:translateY(-2px)}
+        .container{max-width:900px;margin:0 auto;padding:0 20px 30px 20px}
+        .policy-card{background-color:var(--card-bg);border-radius:12px;padding:30px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border-color);scroll-margin-top:24px}
+        .policy-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--bg-color)}
+        .section-number{background-color:rgba(255,0,51,0.1);color:var(--primary-color);font-weight:700;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+        .policy-header h3{font-size:1.35rem;font-weight:700;color:var(--text-main)}
+        .policy-list{list-style:none;counter-reset:policy-counter}
+        .policy-list li{counter-increment:policy-counter;position:relative;padding-left:34px;margin-bottom:14px;font-size:1.02rem;color:#334155}
+        html[dir="rtl"] .policy-list li{padding-left:0;padding-right:34px}
+        .policy-list li:last-child{margin-bottom:0}
+        .policy-list li::before{content:counter(policy-counter) ".";position:absolute;left:0;top:0;font-weight:700;color:var(--primary-color);width:24px}
+        html[dir="rtl"] .policy-list li::before{left:auto;right:0}
+
+        /* Feedback Section */
+        .feedback-box{max-width:900px;margin:0 auto 40px auto;padding:0 20px}
+        .feedback-card{background-color:var(--card-bg);border-radius:12px;padding:28px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border-color)}
+        .feedback-title{font-size:1.2rem;font-weight:700;color:var(--text-main);margin-bottom:16px}
+        .feedback-btns{display:flex;justify-content:center;gap:14px}
+        .fb-btn{padding:10px 28px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;border:1px solid var(--border-color);background:var(--bg-color);color:var(--text-main);font-family:inherit;transition:all .2s ease}
+        .fb-btn-yes:hover{background:#10b981;color:#fff;border-color:#10b981}
+        .fb-btn-no:hover{background:var(--primary-color);color:#fff;border-color:var(--primary-color)}
+        .feedback-form{margin-top:18px;max-width:500px;margin-left:auto;margin-right:auto;display:none;text-align:start}
+        .feedback-form label{display:block;font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--text-main)}
+        .feedback-form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--border-color);font-family:inherit;font-size:.95rem;resize:vertical;min-height:90px;outline:none}
+        .feedback-form textarea:focus{border-color:var(--primary-color)}
+        .fb-submit{margin-top:10px;background:var(--primary-color);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit;font-size:.95rem;transition:background .2s}
+        .fb-submit:hover{background:var(--primary-hover)}
+        .feedback-msg{display:none;margin-top:10px;padding:14px;border-radius:8px;font-weight:600;font-size:1.05rem}
+        .msg-success{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+
+        footer{background-color:var(--card-bg);border-top:1px solid var(--border-color);text-align:center;padding:40px 20px;margin-top:20px}
+        .footer-brand{font-size:1.4rem;font-weight:700;color:var(--text-main);margin-bottom:6px}
+        .footer-tagline{color:var(--primary-color);font-weight:600;font-size:.95rem;letter-spacing:.5px;margin-bottom:12px}
+        .footer-credit{color:var(--text-muted);font-size:.9rem}
+        @media (max-width:600px){
+            .hero h2{font-size:1.7rem}
+            .policy-card{padding:20px}
+            .policy-header h3{font-size:1.15rem}
+            .nav-container{padding:12px 15px}
+            .lang-dropdown-menu{width:250px}
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <header>
+        <div class="nav-container">
+            <div class="brand">
+                <div class="logo-icon">▶</div>
+                <div class="brand-text"><h1>MicroTube</h1></div>
+            </div>
+
+            <!-- Custom Searchable & Scrollable Language Dropdown -->
+            <div class="custom-lang-wrapper" id="lang-wrapper">
+                <button type="button" class="lang-trigger" id="lang-trigger" onclick="_0xToggleMenu()">
+                    <span id="selected-lang-text">🇺🇸 United States — English</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="lang-dropdown-menu" id="lang-menu">
+                    <div class="lang-search-box">
+                        <input type="text" id="lang-search" class="lang-search-input" placeholder="Search country or language..." oninput="_0xFilterLang()">
+                    </div>
+                    <ul class="lang-list" id="lang-list"></ul>
+                    <div class="lang-empty" id="lang-empty">No results found</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2 id="page-title"></h2>
+        <div class="author-badge" id="author-top"></div>
+    </section>
+
+    <nav class="quick-nav" id="quick-nav"></nav>
+    <main class="container" id="policies-container"></main>
+
+    <!-- Helpful Feedback Section -->
+    <section class="feedback-box">
+        <div class="feedback-card">
+            <div class="feedback-title" id="fb-question"></div>
+            <div class="feedback-btns" id="fb-buttons">
+                <button class="fb-btn fb-btn-yes" id="fb-yes" onclick="_0xFbYes()"></button>
+                <button class="fb-btn fb-btn-no" id="fb-no" onclick="_0xFbNo()"></button>
+            </div>
+            <div class="feedback-form" id="fb-form">
+                <label for="fb-reason" id="fb-label"></label>
+                <textarea id="fb-reason"></textarea>
+                <button class="fb-submit" id="fb-submit-btn" onclick="_0xFbSubmit()"></button>
+            </div>
+            <div class="feedback-msg msg-success" id="fb-result"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">MicroTube</div>
+        <div class="footer-tagline" id="footer-tagline"></div>
+        <div class="footer-credit" id="footer-credit"></div>
+    </footer>
+
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || 
+               (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || 
+               (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S'))) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        let _0xLang = 'en';
+        let _0xFbState = 'initial';
+
+        const _0xLangMeta = [
+            { code: "en", label: "🇺🇸 United States — English", keywords: "us usa america united states english uk ইংরেজি" },
+            { code: "bn", label: "🇧🇩 Bangladesh — বাংলা", keywords: "bd bangladesh bangla bengali বাংলাদেশ বাংলা" },
+            { code: "ru", label: "🇷🇺 Russia — Русский", keywords: "ru russia russian rasia রাশিয়া রুশ" },
+            { code: "hi", label: "🇮🇳 India — हिन्दी", keywords: "in india hindi ভারত হিন্দি" },
+            { code: "zh", label: "🇨🇳 China — 中文", keywords: "cn china chinese চীন চাইনিজ" },
+            { code: "ar", label: "🇸🇦 Saudi Arabia — العربية", keywords: "sa saudi arabia arabic আরবি সৌদি" },
+            { code: "ur", label: "🇵🇰 Pakistan — اردو", keywords: "pk pakistan urdu পাকিস্তান উর্দু" },
+            { code: "tr", label: "🇹🇷 Turkey — Türkçe", keywords: "tr turkey turkish তুরস্ক তুর্কি" },
+            { code: "id", label: "🇮🇩 Indonesia — Bahasa Indonesia", keywords: "id indonesia indonesian ইন্দোনেশিয়া" },
+            { code: "pt", label: "🇧🇷 Brazil — Português", keywords: "br brazil portugal portuguese ব্রাজিল পর্তুগিজ" },
+            { code: "es", label: "🇪🇸 Spain — Español", keywords: "es spain spanish স্পেন স্প্যানিশ" },
+            { code: "fr", label: "🇫🇷 France — Français", keywords: "fr france french ফ্রান্স ফরাসি" },
+            { code: "de", label: "🇩🇪 Germany — Deutsch", keywords: "de germany german জার্মানি জার্মান" },
+            { code: "ja", label: "🇯🇵 Japan — 日本語", keywords: "jp japan japanese জাপান জাপানি" },
+            { code: "ko", label: "🇰🇷 South Korea — 한국어", keywords: "kr korea south korea korean কোরিয়া কোরিয়ান" }
+        ];
+
+        const _0x1f9 = {
+            en: {
+                dir: "ltr",
+                pageTitle: "MicroTube Official Policies",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "Did you find this helpful?",
+                fbYes: "Yes",
+                fbNo: "No",
+                fbLabel: "Please tell us why it wasn't helpful:",
+                fbPlaceholder: "Write your reason here...",
+                fbSubmit: "Submit Feedback",
+                fbThanksYes: "Thank you for your feedback!",
+                fbThanksNo: "Your feedback has been submitted. Thank you for helping us improve!",
+                fbEmptyAlert: "Please write a reason before submitting.",
+                sections: [
+                    { id: "privacy", num: "1", title: "Privacy Policy", rules: ["Users' personal information will be used strictly as necessary.", "No one else can view a user's personal Inbox and Private Chat.", "User information will not be disclosed or shared without permission.", "Profile information and uploaded content will be displayed according to the visibility settings defined in the app.", "Users will have the option to permanently delete their own account.", "How necessary data is collected, stored, and used will be clearly communicated.", "We do not sell user personal data to any third-party advertisers."] },
+                    { id: "terms", num: "2", title: "Terms & Conditions", rules: ["You must have a valid account to use MicroTube.", "Every user is responsible for their own account and activities.", "Creating fake accounts using someone else's identity is strictly prohibited.", "Accessing someone else's account without permission is not allowed.", "No feature of the app may be misused or abused.", "Attempting to disrupt or harm the normal operation of MicroTube is strictly forbidden.", "Users must follow local laws while using the platform."] },
+                    { id: "community", num: "3", title: "Community Guidelines", rules: ["Obscene, harassing, and hateful content must not be published.", "Insulting, threatening, or harassing anyone is strictly prohibited.", "Deceiving others by spreading false information is not allowed.", "Spamming or repeatedly posting similar annoying content is prohibited.", "Promoting dangerous or illegal activities is strictly forbidden.", "All users must respect one another.", "Clickbait or misleading thumbnails and titles are discouraged."] },
+                    { id: "copyright", num: "4", title: "Copyright Policy", rules: ["You cannot claim someone else's video, photo, or music as your own.", "Copyright-protected content cannot be used without proper permission.", "Users are encouraged to publish original content created by themselves.", "A dedicated system will be available to report copyright infringements.", "Necessary action will be taken after verifying reported complaints.", "Repeated copyright violations will lead to permanent channel termination."] },
+                    { id: "safety", num: "5", title: "Report & Safety", rules: ["Every user can report suspicious accounts.", "Options will be available to report Videos, Shorts, Posts, and Comments.", "Users can file complaints against harassment or inappropriate behavior.", "Necessary action will be taken after verifying all reports.", "Violating the rules may result in Content Removal, Account Restriction, or Account Suspension."] },
+                    { id: "security", num: "6", title: "Account Security & Child Safety", rules: ["Users are advised to use strong passwords and keep login credentials private.", "MicroTube strictly prohibits any content that endangers or exploits minors.", "Suspicious login attempts may trigger automatic security verification.", "Users must immediately report if they suspect unauthorized access to their account."] },
+                    { id: "updates", num: "7", title: "Policy Updates & Changes", rules: ["MicroTube reserves the right to update or modify these policies at any time.", "Users will be notified inside the app whenever major policy changes occur.", "Continuing to use MicroTube after updates means you agree to the revised policies."] }
+                ]
+            },
+            bn: {
+                dir: "ltr",
+                pageTitle: "MicroTube অফিসিয়াল নীতিমালা",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "আপনি কি উপকৃত হয়েছেন?",
+                fbYes: "হ্যাঁ (Yes)",
+                fbNo: "না (No)",
+                fbLabel: "কেন উপকৃত হননি তার কারণটি লিখুন:",
+                fbPlaceholder: "এখানে আপনার কারণ লিখুন...",
+                fbSubmit: "মতামত পাঠান",
+                fbThanksYes: "আপনার মতামতের জন্য ধন্যবাদ! (Thank you for your feedback!)",
+                fbThanksNo: "আপনার মতামত সফলভাবে পাঠানো হয়েছে। আমাদের উন্নত করতে সাহায্য করার জন্য ধন্যবাদ!",
+                fbEmptyAlert: "অনুগ্রহ করে সাবমিট করার আগে কারণটি লিখুন।",
+                sections: [
+                    { id: "privacy", num: "১", title: "Privacy Policy (গোপনীয়তা নীতি)", rules: ["ব্যবহারকারীর ব্যক্তিগত তথ্য প্রয়োজন অনুযায়ী ব্যবহার করা হবে।", "ব্যবহারকারীর ব্যক্তিগত Inbox ও Private Chat অন্য কেউ দেখতে পারবে না।", "ব্যবহারকারীর তথ্য অনুমতি ছাড়া প্রকাশ করা যাবে না।", "Profile information এবং uploaded content অ্যাপের নির্ধারিত visibility অনুযায়ী দেখানো হবে।", "ব্যবহারকারী নিজের Account Delete করার সুযোগ পাবেন।", "প্রয়োজনীয় তথ্য কীভাবে সংগ্রহ, সংরক্ষণ ও ব্যবহার করা হয়, তা পরিষ্কারভাবে জানানো হবে।", "ব্যবহারকারীর ব্যক্তিগত তথ্য কোনো তৃতীয় পক্ষ বা বিজ্ঞাপনদাতার কাছে বিক্রি করা হবে না।"] },
+                    { id: "terms", num: "২", title: "Terms & Conditions (ব্যবহারের শর্ত)", rules: ["MicroTube ব্যবহার করতে হলে বৈধ Account থাকতে হবে।", "প্রত্যেক ব্যবহারকারী নিজের Account-এর জন্য দায়িত্বশীল থাকবেন।", "অন্যের পরিচয় ব্যবহার করে Fake Account তৈরি করা যাবে না।", "অন্যের Account-এ অনুমতি ছাড়া প্রবেশ করা যাবে না।", "অ্যাপের কোনো Feature অপব্যবহার করা যাবে না।", "MicroTube-এর স্বাভাবিক কার্যক্রম নষ্ট করার চেষ্টা করা যাবে না।", "প্ল্যাটফর্ম ব্যবহারের সময় দেশের প্রচলিত আইন মেনে চলতে হবে।"] },
+                    { id: "community", num: "৩", title: "Community Guidelines (কমিউনিটি নিয়ম)", rules: ["অশ্লীল, হয়রানিমূলক ও ঘৃণামূলক Content প্রকাশ করা যাবে না।", "কাউকে অপমান, হুমকি বা হয়রানি করা যাবে না।", "ভুয়া তথ্য দিয়ে অন্যকে প্রতারণা করা যাবে না।", "Spam বা একই ধরনের বিরক্তিকর Content বারবার পোস্ট করা যাবে না।", "বিপজ্জনক বা বেআইনি কার্যকলাপ প্রচার করা যাবে না।", "অন্য ব্যবহারকারীদের সম্মান করতে হবে।", "বিভ্রান্তিকর থাম্বনেইল বা শিরোনাম (Clickbait) ব্যবহার করা থেকে বিরত থাকতে হবে।"] },
+                    { id: "copyright", num: "৪", title: "Copyright Policy (কপিরাইট নীতি)", rules: ["অন্যের Video, Photo বা Music নিজের বলে দাবি করা যাবে না।", "অনুমতি ছাড়া Copyright-protected Content ব্যবহার করা যাবে না।", "নিজের তৈরি Content প্রকাশ করতে উৎসাহিত করা হচ্ছে।", "Copyright অভিযোগ জানানোর ব্যবস্থা থাকবে।", "অভিযোগ যাচাই করে প্রয়োজনীয় ব্যবস্থা নেওয়া হবে।", "বারবার কপিরাইট আইন ভঙ্গ করলে অ্যাকাউন্ট স্থায়ীভাবে বন্ধ করে দেওয়া হবে।"] },
+                    { id: "safety", num: "৫", title: "Report & Safety (অভিযোগ ও নিরাপত্তা)", rules: ["প্রতিটি ব্যবহারকারী সন্দেহজনক Account Report করতে পারবেন।", "Video, Shorts, Post ও Comment Report করার ব্যবস্থা থাকবে।", "হয়রানি বা অনুপযুক্ত আচরণের বিরুদ্ধে অভিযোগ করা যাবে।", "অভিযোগ যাচাই করে প্রয়োজনীয় ব্যবস্থা নেওয়া হবে।", "নিয়ম ভঙ্গ করলে Content Remove, Account Restriction অথবা Account Suspension হতে পারে।"] },
+                    { id: "security", num: "৬", title: "Account Security & Child Safety (অ্যাকাউন্ট ও শিশু নিরাপত্তা)", rules: ["অ্যাকাউন্ট সুরক্ষিত রাখতে শক্তিশালী পাসওয়ার্ড ব্যবহার করতে হবে এবং কাউকে তা জানানো যাবে না।", "শিশুদের নিরাপত্তা বিঘ্নিত হয় এমন যেকোনো Content MicroTube-এ সম্পূর্ণ নিষিদ্ধ।", "সন্দেহজনক লগইন চেষ্টা শনাক্ত হলে স্বয়ংক্রিয় নিরাপত্তা যাচাই চালু হতে পারে।", "অ্যাকাউন্টে অননুমোদিত প্রবেশের সন্দেহ হলে দ্রুত রিপোর্ট করতে হবে।"] },
+                    { id: "updates", num: "৭", title: "Policy Updates (নীতিমালা পরিবর্তন)", rules: ["MicroTube যেকোনো সময় এই নীতিমালা আপডেট বা পরিবর্তন করার অধিকার রাখে।", "নীতিমালায় বড় কোনো পরিবর্তন আনা হলে অ্যাপের মাধ্যমে ব্যবহারকারীদের জানানো হবে।", "আপডেটের পর MicroTube ব্যবহার চালিয়ে যাওয়ার অর্থ হলো আপনি নতুন নীতিমালায় সম্মত আছেন।"] }
+                ]
+            },
+            ru: {
+                dir: "ltr",
+                pageTitle: "Официальные правила MicroTube",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "Была ли эта информация полезной?",
+                fbYes: "Да (Yes)",
+                fbNo: "Нет (No)",
+                fbLabel: "Пожалуйста, укажите причину:",
+                fbPlaceholder: "Напишите вашу причину здесь...",
+                fbSubmit: "Отправить отзыв",
+                fbThanksYes: "Спасибо за ваш отзыв!",
+                fbThanksNo: "Ваш отзыв отправлен. Спасибо, что помогаете нам стать лучше!",
+                fbEmptyAlert: "Пожалуйста, напишите причину перед отправкой.",
+                sections: [
+                    { id: "privacy", num: "1", title: "Политика конфиденциальности", rules: ["Личная информация пользователей используется строго по необходимости.", "Никто другой не может просматривать личный Inbox и Private Chat пользователя.", "Данные пользователя не раскрываются и не передаются без разрешения.", "Profile information и uploaded content отображаются согласно настройкам visibility в приложении.", "Пользователи имеют возможность навсегда удалить свой Account.", "Способ сбора, хранения и использования необходимых данных будет четко разъяснен.", "Мы не продаем личные данные пользователей сторонним рекламодателям."] },
+                    { id: "terms", num: "2", title: "Условия использования", rules: ["Для использования MicroTube необходим действительный Account.", "Каждый пользователь несет ответственность за свой Account и действия.", "Создание Fake Account с использованием чужой личности строго запрещено.", "Доступ к чужому Account без разрешения запрещен.", "Запрещено злоупотреблять любыми функциями (Feature) приложения.", "Попытки нарушить или повредить нормальную работу MicroTube строго запрещены.", "Пользователи обязаны соблюдать местные законы при использовании платформы."] },
+                    { id: "community", num: "3", title: "Правила сообщества", rules: ["Запрещено публиковать непристойный, оскорбительный и разжигающий ненависть Content.", "Оскорбления, угрозы или преследования строго запрещены.", "Запрещено обманывать других, распространяя ложную информацию.", "Spam и повторная публикация раздражающего Content запрещены.", "Пропаганда опасной или незаконной деятельности строго запрещена.", "Все пользователи должны уважать друг друга.", "Вводящие в заблуждение заголовки и значки (Clickbait) не приветствуются."] },
+                    { id: "copyright", num: "4", title: "Политика авторского права", rules: ["Нельзя выдавать чужие Video, Photo или Music за свои.", "Запрещено использовать защищенный авторским правом Content без разрешения.", "Поощряется публикация собственного оригинального Content.", "Предусмотрена специальная система подачи жалоб на нарушение авторских прав.", "После проверки жалоб будут приняты необходимые меры.", "Повторные нарушения авторских прав приведут к полному удалению канала."] },
+                    { id: "safety", num: "5", title: "Жалобы и безопасность", rules: ["Каждый пользователь может пожаловаться на подозрительный Account.", "Доступны функции жалоб на Videos, Shorts, Posts и Comments.", "Можно подавать жалобы на домогательства или неподобающее поведение.", "После проверки всех отчетов будут приняты необходимые меры.", "Нарушение правил может привести к Content Removal, Account Restriction или Account Suspension."] },
+                    { id: "security", num: "6", title: "Безопасность аккаунта и защита детей", rules: ["Рекомендуется использовать надежные пароли и держать данные входа в секрете.", "MicroTube строго запрещает любой Content, угрожающий несовершеннолетним.", "Подозрительные попытки входа могут запустить автоматическую проверку безопасности.", "О подозрении на несанкционированный доступ следует сообщать немедленно."] },
+                    { id: "updates", num: "7", title: "Обновление правил", rules: ["MicroTube оставляет за собой право обновлять или изменять эти правила в любое время.", "О значительных изменениях пользователи будут уведомлены внутри приложения.", "Продолжение использования MicroTube после обновлений означает согласие с новыми правилами."] }
+                ]
+            },
+            hi: {
+                dir: "ltr",
+                pageTitle: "MicroTube आधिकारिक नीतियां",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "क्या यह आपके लिए उपयोगी रहा?",
+                fbYes: "हाँ (Yes)",
+                fbNo: "नहीं (No)",
+                fbLabel: "कृपया बताएं कि यह क्यों उपयोगी नहीं था:",
+                fbPlaceholder: "यहाँ अपना कारण लिखें...",
+                fbSubmit: "फ़ीडबैक भेजें",
+                fbThanksYes: "आपके फ़ीडबैक के लिए धन्यवाद!",
+                fbThanksNo: "आपका फ़ीडबैक भेज दिया गया है। सुधार में मदद करने के लिए धन्यवाद!",
+                fbEmptyAlert: "कृपया सबमिट करने से पहले कारण लिखें।",
+                sections: [
+                    { id: "privacy", num: "१", title: "गोपनीयता नीति (Privacy Policy)", rules: ["उपयोगकर्ताओं की व्यक्तिगत जानकारी का उपयोग आवश्यकतानुसार ही किया जाएगा।", "कोई अन्य व्यक्ति किसी उपयोगकर्ता का व्यक्तिगत Inbox और Private Chat नहीं देख सकता।", "अनुमति के बिना उपयोगकर्ता की जानकारी साझा या प्रकट नहीं की जाएगी।", "Profile information और uploaded content ऐप की निर्धारित visibility सेटिंग्स के अनुसार दिखाया जाएगा।", "उपयोगकर्ताओं के पास अपना Account स्थायी रूप से हटाने का विकल्प होगा।", "आवश्यक डेटा कैसे एकत्र, संग्रहीत और उपयोग किया जाता है, यह स्पष्ट रूप से बताया जाएगा।", "हम उपयोगकर्ता का व्यक्तिगत डेटा किसी तीसरे पक्ष के विज्ञापनदाता को नहीं बेचते हैं।"] },
+                    { id: "terms", num: "२", title: "नियम और शर्तें (Terms & Conditions)", rules: ["MicroTube का उपयोग करने के लिए आपके पास वैध Account होना आवश्यक है।", "प्रत्येक उपयोगकर्ता अपने Account और गतिविधियों के लिए स्वयं जिम्मेदार है।", "किसी अन्य की पहचान का उपयोग करके Fake Account बनाना सख्त वर्जित है।", "बिना अनुमति किसी अन्य के Account में प्रवेश करना मना है।", "ऐप की किसी भी Feature का दुरुपयोग नहीं किया जा सकता।", "MicroTube के सामान्य संचालन को बाधित या नुकसान पहुंचाने का प्रयास सख्त वर्जित है।", "प्लेटफ़ॉर्म का उपयोग करते समय स्थानीय कानूनों का पालन करना आवश्यक है।"] },
+                    { id: "community", num: "३", title: "समुदाय दिशानिर्देश (Community Guidelines)", rules: ["अश्लील, उत्पीड़न करने वाली और घृणास्पद Content प्रकाशित नहीं की जानी चाहिए।", "किसी को अपमानित करना, धमकाना या परेशान करना सख्त वर्जित है।", "झूठी जानकारी फैलाकर दूसरों को धोखा देना अनुमति नहीं है।", "Spam या बार-बार एक ही तरह की परेशान करने वाली Content पोस्ट करना मना है।", "खतरनाक या अवैध गतिविधियों को बढ़ावा देना सख्त वर्जित है।", "सभी उपयोगकर्ताओं को एक-दूसरे का सम्मान करना चाहिए।", "भ्रामक थंबनेल या शीर्षक (Clickbait) से बचना चाहिए।"] },
+                    { id: "copyright", num: "४", title: "कॉपीराइट नीति (Copyright Policy)", rules: ["आप किसी अन्य के Video, Photo या Music पर अपना दावा नहीं कर सकते।", "उचित अनुमति के बिना Copyright-protected Content का उपयोग नहीं किया जा सकता।", "उपयोगकर्ताओं को स्वयं बनाई गई मूल Content प्रकाशित करने के लिए प्रोत्साहित किया जाता है।", "कॉपीराइट उल्लंघन की रिपोर्ट करने के लिए एक समर्पित प्रणाली उपलब्ध होगी।", "रिपोर्ट की गई शिकायतों की पुष्टि के बाद आवश्यक कार्रवाई की जाएगी।", "बार-बार कॉपीराइट उल्लंघन करने पर चैनल स्थायी रूप से बंद कर दिया जाएगा।"] },
+                    { id: "safety", num: "५", title: "रिपोर्ट और सुरक्षा (Report & Safety)", rules: ["प्रत्येक उपयोगकर्ता संदिग्ध Account की Report कर सकता है।", "Videos, Shorts, Posts और Comments की Report करने के विकल्प उपलब्ध होंगे।", "उत्पीड़न या अनुचित व्यवहार के विरुद्ध शिकायत दर्ज की जा सकती है।", "सभी रिपोर्टों की पुष्टि के बाद आवश्यक कार्रवाई की जाएगी।", "नियमों का उल्लंघन करने पर Content Removal, Account Restriction या Account Suspension हो सकता है।"] },
+                    { id: "security", num: "६", title: "अकाउंट सुरक्षा और बाल सुरक्षा", rules: ["उपयोगकर्ताओं को मजबूत पासवर्ड उपयोग करने और लॉगिन विवरण गुप्त रखने की सलाह दी जाती है।", "MicroTube नाबालिगों को खतरे में डालने या उनका शोषण करने वाली किसी भी Content को सख्त प्रतिबंधित करता है।", "संदिग्ध लॉगिन प्रयासों से स्वचालित सुरक्षा सत्यापन शुरू हो सकता है।", "अकाउंट में अनधिकृत पहुंच का संदेह होने पर तुरंत रिपोर्ट करें।"] },
+                    { id: "updates", num: "७", title: "नीति अपडेट और बदलाव", rules: ["MicroTube किसी भी समय इन नीतियों को अपडेट या संशोधित करने का अधिकार सुरक्षित रखता है।", "नीति में बड़े बदलाव होने पर ऐप के भीतर उपयोगकर्ताओं को सूचित किया जाएगा।", "अपडेट के बाद MicroTube का उपयोग जारी रखने का अर्थ है कि आप संशोधित नीतियों से सहमत हैं।"] }
+                ]
+            },
+            zh: {
+                dir: "ltr",
+                pageTitle: "MicroTube 官方政策",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "这对您有帮助吗？",
+                fbYes: "是 (Yes)",
+                fbNo: "否 (No)",
+                fbLabel: "请告诉我们为什么没有帮助：",
+                fbPlaceholder: "请在此输入您的原因...",
+                fbSubmit: "提交反馈",
+                fbThanksYes: "感谢您的反馈！",
+                fbThanksNo: "您的反馈已提交。感谢您帮助我们改进！",
+                fbEmptyAlert: "提交前请先填写原因。",
+                sections: [
+                    { id: "privacy", num: "1", title: "隐私政策 (Privacy Policy)", rules: ["用户的个人信息将仅在必要时严格使用。", "其他任何人都无法查看用户的个人 Inbox 和 Private Chat。", "未经许可，不会披露或分享用户信息。", "Profile information 和 uploaded content 将根据应用内设定的 visibility 设置显示。", "用户有权永久删除自己的 Account。", "必要数据的收集、存储和使用方式将被清晰说明。", "我们不会将用户个人数据出售给任何第三方广告商。"] },
+                    { id: "terms", num: "2", title: "条款与条件 (Terms & Conditions)", rules: ["使用 MicroTube 必须拥有有效的 Account。", "每位用户需对自己的 Account 及活动负责。", "严禁冒用他人身份创建 Fake Account。", "未经许可不得访问他人的 Account。", "不得滥用或误用应用的任何 Feature。", "严禁试图破坏或损害 MicroTube 的正常运行。", "使用平台时必须遵守当地法律法规。"] },
+                    { id: "community", num: "3", title: "社区准则 (Community Guidelines)", rules: ["不得发布色情、骚扰和仇恨性质的 Content。", "严禁侮辱、威胁或骚扰任何人。", "禁止通过散布虚假信息欺骗他人。", "禁止发送垃圾信息（Spam）或反复发布令人反感的相似 Content。", "严禁宣扬危险或违法活动。", "所有用户必须互相尊重。", "不鼓励使用误导性的封面或标题（Clickbait）。"] },
+                    { id: "copyright", num: "4", title: "版权政策 (Copyright Policy)", rules: ["您不能将他人的 Video、Photo 或 Music 声称为自己的作品。", "未经适当许可，不得使用受版权保护的 Content。", "鼓励用户发布自己创作的原创 Content。", "将提供专门的系统用于举报侵犯版权的行为。", "核实举报投诉后将采取必要措施。", "屡次违反版权规定将导致频道被永久关闭。"] },
+                    { id: "safety", num: "5", title: "举报与安全 (Report & Safety)", rules: ["每位用户都可以举报可疑的 Account。", "将提供举报 Videos、Shorts、Posts 和 Comments 的选项。", "用户可以针对骚扰或不当行为提出投诉。", "核实所有举报后将采取必要措施。", "违规可能导致 Content Removal、Account Restriction 或 Account Suspension。"] },
+                    { id: "security", num: "6", title: "账户安全与未成年人保护", rules: ["建议用户使用强密码并妥善保管登录凭据。", "MicroTube 严禁任何危害或剥削未成年人的 Content。", "可疑登录尝试可能会触发自动安全验证。", "如怀疑账户遭到未经授权的访问，请立即举报。"] },
+                    { id: "updates", num: "7", title: "政策更新与变更", rules: ["MicroTube 保留随时更新或修改本政策的权利。", "当发生重大政策变更时，将在应用内通知用户。", "更新后继续使用 MicroTube 即表示您同意修订后的政策。"] }
+                ]
+            },
+            ar: {
+                dir: "rtl",
+                pageTitle: "السياسات الرسمية لـ MicroTube",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "هل كان هذا مفيداً لك؟",
+                fbYes: "نعم (Yes)",
+                fbNo: "لا (No)",
+                fbLabel: "يرجى إخبارنا بالسبب:",
+                fbPlaceholder: "اكتب السبب هنا...",
+                fbSubmit: "إرسال الملاحظات",
+                fbThanksYes: "شكراً لملاحظاتك!",
+                fbThanksNo: "تم إرسال ملاحظاتك. شكراً لمساعدتنا على التحسين!",
+                fbEmptyAlert: "يرجى كتابة السبب قبل الإرسال.",
+                sections: [
+                    { id: "privacy", num: "١", title: "سياسة الخصوصية", rules: ["سيتم استخدام المعلومات الشخصية للمستخدمين حسب الحاجة فقط.", "لا يمكن لأي شخص آخر الاطلاع على Inbox أو Private Chat الخاص بالمستخدم.", "لن يتم الكشف عن معلومات المستخدم أو مشاركتها دون إذن.", "سيتم عرض Profile information و uploaded content وفق إعدادات visibility المحددة في التطبيق.", "سيحصل المستخدم على خيار حذف Account الخاص به نهائياً.", "سيتم توضيح كيفية جمع البيانات الضرورية وتخزينها واستخدامها بوضوح.", "لا نقوم ببيع بيانات المستخدمين الشخصية لأي معلنين خارجيين."] },
+                    { id: "terms", num: "٢", title: "الشروط والأحكام", rules: ["يجب أن تمتلك Account صالحاً لاستخدام MicroTube.", "كل مستخدم مسؤول عن Account الخاص به وأنشطته.", "يُحظر تماماً إنشاء Fake Account باستخدام هوية شخص آخر.", "لا يُسمح بالوصول إلى Account شخص آخر دون إذن.", "لا يجوز إساءة استخدام أي Feature في التطبيق.", "يُحظر تماماً محاولة تعطيل أو الإضرار بالتشغيل الطبيعي لـ MicroTube.", "يجب على المستخدمين الالتزام بالقوانين المحلية أثناء استخدام المنصة."] },
+                    { id: "community", num: "٣", title: "إرشادات المجتمع", rules: ["يجب عدم نشر Content فاضح أو مسيء أو يحض على الكراهية.", "يُحظر تماماً إهانة أو تهديد أو مضايقة أي شخص.", "لا يُسمح بخداع الآخرين عبر نشر معلومات كاذبة.", "يُحظر إرسال Spam أو تكرار نشر Content مزعج مشابه.", "يُحظر الترويج للأنشطة الخطيرة أو غير القانونية.", "يجب على جميع المستخدمين احترام بعضهم البعض.", "يُنصح بتجنب الصور المصغرة أو العناوين المضللة (Clickbait)."] },
+                    { id: "copyright", num: "٤", title: "سياسة حقوق الطبع والنشر", rules: ["لا يمكنك الادعاء بأن Video أو Photo أو Music الخاص بشخص آخر ملك لك.", "لا يمكن استخدام Content المحمي بحقوق الطبع والنشر دون إذن مناسب.", "نشجع المستخدمين على نشر Content أصلي من إنشائهم.", "سيتوفر نظام مخصص للإبلاغ عن انتهاكات حقوق الطبع والنشر.", "سيتم اتخاذ الإجراء اللازم بعد التحقق من الشكاوى المبلغ عنها.", "ستؤدي المخالفات المتكررة لحقوق الطبع والنشر إلى إغلاق القناة نهائياً."] },
+                    { id: "safety", num: "٥", title: "الإبلاغ والسلامة", rules: ["يمكن لكل مستخدم الإبلاغ عن Account مشبوه.", "ستتوفر خيارات للإبلاغ عن Videos و Shorts و Posts و Comments.", "يمكن للمستخدمين تقديم شكاوى ضد المضايقة أو السلوك غير اللائق.", "سيتم اتخاذ الإجراء اللازم بعد التحقق من جميع البلاغات.", "قد يؤدي مخالفة القواعد إلى Content Removal أو Account Restriction أو Account Suspension."] },
+                    { id: "security", num: "٦", title: "أمان الحساب وسلامة الأطفال", rules: ["يُنصح المستخدمون باستخدام كلمات مرور قوية والحفاظ على سرية بيانات الدخول.", "يحظر MicroTube بشدة أي Content يعرض القاصرين للخطر أو يستغلهم.", "قد تؤدي محاولات تسجيل الدخول المشبوهة إلى تفعيل التحقق الأمني التلقائي.", "يجب على المستخدمين الإبلاغ فوراً إذا اشتبهوا في وصول غير مصرح به إلى حسابهم."] },
+                    { id: "updates", num: "٧", title: "تحديثات السياسة", rules: ["يحتفظ MicroTube بالحق في تحديث أو تعديل هذه السياسات في أي وقت.", "سيتم إشعار المستخدمين داخل التطبيق عند حدوث تغييرات جوهرية في السياسة.", "استمرار استخدام MicroTube بعد التحديثات يعني موافقتك على السياسات المعدلة."] }
+                ]
+            },
+            ur: {
+                dir: "rtl",
+                pageTitle: "MicroTube آفیشل پالیسیاں",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "کیا یہ آپ کے لیے مفید رہا؟",
+                fbYes: "ہاں (Yes)",
+                fbNo: "نہیں (No)",
+                fbLabel: "براہ کرم وجہ بتائیں:",
+                fbPlaceholder: "یہاں اپنی وجہ لکھیں...",
+                fbSubmit: "فیڈبیک بھیجیں",
+                fbThanksYes: "آپ کے فیڈبیک کا شکریہ!",
+                fbThanksNo: "آپ کا فیڈبیک بھیج دیا گیا ہے۔ بہتری میں مدد کرنے کا شکریہ!",
+                fbEmptyAlert: "براہ کرم جمع کرانے سے پہلے وجہ لکھیں۔",
+                sections: [
+                    { id: "privacy", num: "1", title: "رازداری کی پالیسی (Privacy Policy)", rules: ["صارفین کی ذاتی معلومات صرف ضرورت کے مطابق استعمال کی جائیں گی۔", "کوئی اور شخص صارف کا ذاتی Inbox اور Private Chat نہیں دیکھ سکتا۔", "اجازت کے بغیر صارف کی معلومات ظاہر یا شیئر نہیں کی جائیں گی۔", "Profile information اور uploaded content ایپ کی طے شدہ visibility کے مطابق دکھایا جائے گا۔", "صارفین کو اپنا Account مستقل طور پر ڈیلیٹ کرنے کا اختیار حاصل ہوگا۔", "ضروری ڈیٹا کیسے اکٹھا، محفوظ اور استعمال کیا جاتا ہے، واضح طور پر بتایا جائے گا۔", "ہم صارفین کا ذاتی ڈیٹا کسی تیسرے فریق کے اشتہاری ادارے کو فروخت نہیں کرتے۔"] },
+                    { id: "terms", num: "2", title: "شرائط و ضوابط (Terms & Conditions)", rules: ["MicroTube استعمال کرنے کے لیے آپ کے پاس درست Account ہونا ضروری ہے۔", "ہر صارف اپنے Account اور سرگرمیوں کا خود ذمہ دار ہے۔", "کسی دوسرے کی شناخت استعمال کر کے Fake Account بنانا سخت منع ہے۔", "اجازت کے بغیر کسی دوسرے کے Account میں داخل ہونا منع ہے۔", "ایپ کے کسی بھی Feature کا غلط استعمال نہیں کیا جا سکتا۔", "MicroTube کے معمول کے کام میں خلل ڈالنے کی کوشش سخت منع ہے۔", "پلیٹ فارم استعمال کرتے وقت مقامی قوانین کی پابندی ضروری ہے۔"] },
+                    { id: "community", num: "3", title: "کمیونٹی گائیڈ لائنز", rules: ["فحش، ہراساں کرنے والا اور نفرت انگیز Content شائع نہیں کیا جائے گا۔", "کسی کی توہین کرنا، دھمکانا یا ہراساں کرنا سخت منع ہے۔", "جھوٹی معلومات پھیلا کر دوسروں کو دھوکہ دینا منع ہے۔", "Spam یا ایک جیسا پریشان کن Content بار بار پوسٹ کرنا منع ہے۔", "خطرناک یا غیر قانونی سرگرمیوں کو فروغ دینا سخت منع ہے۔", "تمام صارفین کو ایک دوسرے کا احترام کرنا ہوگا۔", "گمراہ کن تھمب نیل یا عنوانات (Clickbait) سے گریز کیا جائے۔"] },
+                    { id: "copyright", num: "4", title: "کاپی رائٹ پالیسی", rules: ["آپ کسی دوسرے کے Video، Photo یا Music کو اپنا نہیں کہہ سکتے۔", "اجازت کے بغیر Copyright-protected Content استعمال نہیں کیا جا سکتا۔", "صارفین کو اپنا بنایا ہوا اصل Content شائع کرنے کی ترغیب دی جاتی ہے۔", "کاپی رائٹ خلاف ورزیوں کی رپورٹنگ کے لیے مخصوص نظام دستیاب ہوگا۔", "رپورٹ کی تصدیق کے بعد ضروری کارروائی کی جائے گی۔", "بار بار کاپی رائٹ خلاف ورزی کرنے پر چینل مستقل طور پر بند کر دیا جائے گا۔"] },
+                    { id: "safety", num: "5", title: "رپورٹ اور سیکیورٹی", rules: ["ہر صارف مشکوک Account کی Report کر سکتا ہے۔", "Videos، Shorts، Posts اور Comments کی Report کرنے کے آپشنز موجود ہوں گے۔", "ہراساں کرنے یا نامناسب رویے کے خلاف شکایت درج کی جا سکتی ہے۔", "تمام رپورٹس کی تصدیق کے بعد ضروری کارروائی کی جائے گی۔", "قواعد کی خلاف ورزی پر Content Removal، Account Restriction یا Account Suspension ہو سکتا ہے۔"] },
+                    { id: "security", num: "6", title: "اکاؤنٹ سیکیورٹی اور بچوں کا تحفظ", rules: ["صارفین کو مضبوط پاس ورڈ استعمال کرنے اور لاگ ان تفصیلات خفیہ رکھنے کا مشورہ دیا جاتا ہے۔", "MicroTube بچوں کو خطرے میں ڈالنے والے کسی بھی Content پر سخت پابندی عائد کرتا ہے۔", "مشکوک لاگ ان کوششوں پر خودکار سیکیورٹی تصدیق شروع ہو سکتی ہے۔", "غیر مجاز رسائی کے شبے کی صورت میں فوری رپورٹ کریں۔"] },
+                    { id: "updates", num: "7", title: "پالیسی اپ ڈیٹس", rules: ["MicroTube کسی بھی وقت ان پالیسیوں کو اپ ڈیٹ کرنے کا حق محفوظ رکھتا ہے۔", "بڑی تبدیلیوں کی صورت میں ایپ کے اندر صارفین کو مطلع کیا جائے گا۔", "اپ ڈیٹ کے بعد MicroTube کا استعمال جاری رکھنا نئی پالیسیوں سے اتفاق سمجھا جائے گا۔"] }
+                ]
+            },
+            tr: {
+                dir: "ltr",
+                pageTitle: "MicroTube Resmi Politikaları",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "Bu bilgi yardımcı oldu mu?",
+                fbYes: "Evet (Yes)",
+                fbNo: "Hayır (No)",
+                fbLabel: "Lütfen nedenini yazın:",
+                fbPlaceholder: "Nedeninizi buraya yazın...",
+                fbSubmit: "Geri Bildirim Gönder",
+                fbThanksYes: "Geri bildiriminiz için teşekkür ederiz!",
+                fbThanksNo: "Geri bildiriminiz gönderildi. Gelişmemize yardımcı olduğunuz için teşekkürler!",
+                fbEmptyAlert: "Lütfen göndermeden önce bir neden yazın.",
+                sections: [
+                    { id: "privacy", num: "1", title: "Gizlilik Politikası", rules: ["Kullanıcıların kişisel bilgileri yalnızca gerektiği ölçüde kullanılacaktır.", "Kullanıcının kişisel Inbox ve Private Chat mesajlarını başkası göremez.", "Kullanıcı bilgileri izin alınmadan paylaşılmaz veya açıklanmaz.", "Profile information ve uploaded content uygulama içi visibility ayarlarına göre gösterilir.", "Kullanıcılar kendi Account hesaplarını kalıcı olarak silebilirler.", "Gerekli verilerin nasıl toplandığı, saklandığı ve kullanıldığı açıkça belirtilir.", "Kişisel veriler üçüncü taraf reklamverenlere satılmaz."] },
+                    { id: "terms", num: "2", title: "Kullanım Şartları", rules: ["MicroTube kullanmak için geçerli bir Account olmalıdır.", "Her kullanıcı kendi Account ve etkinliklerinden sorumludur.", "Başkasının kimliğini kullanarak Fake Account oluşturmak kesinlikle yasaktır.", "İzinsiz olarak başkasının Account hesabına erişmek yasaktır.", "Uygulamanın hiçbir Feature özelliği kötüye kullanılamaz.", "MicroTube'un normal işleyişini bozmaya çalışmak kesinlikle yasaktır.", "Platform kullanılırken yerel yasalara uyulmalıdır."] },
+                    { id: "community", num: "3", title: "Topluluk Kuralları", rules: ["Müstehcen, taciz edici ve nefret içeren Content yayınlanmamalıdır.", "Kimseye hakaret etmek, tehdit etmek veya taciz etmek kesinlikle yasaktır.", "Yanlış bilgi yayarak başkalarını aldatmak yasaktır.", "Spam veya benzer rahatsız edici Content tekrar tekrar paylaşılamaz.", "Tehlikeli veya yasa dışı faaliyetleri teşvik etmek yasaktır.", "Tüm kullanıcılar birbirine saygı duymalıdır.", "Yanıltıcı küçük resimler veya başlıklar (Clickbait) önerilmez."] },
+                    { id: "copyright", num: "4", title: "Telif Hakkı Politikası", rules: ["Başkasının Video, Photo veya Music içeriğini kendinizin gibi gösteremezsiniz.", "Telif hakkıyla korunan Content izin olmadan kullanılamaz.", "Kullanıcıların kendi özgün Content içeriklerini paylaşması teşvik edilir.", "Telif hakkı ihlallerini bildirmek için özel bir sistem sunulacaktır.", "Bildirilen şikayetler incelendikten sonra gerekli işlemler yapılır.", "Tekrarlayan telif ihlalleri kanalın kalıcı olarak kapatılmasına yol açar."] },
+                    { id: "safety", num: "5", title: "Raporlama ve Güvenlik", rules: ["Her kullanıcı şüpheli Account hesaplarını bildirebilir.", "Videos, Shorts, Posts ve Comments için raporlama seçenekleri mevcuttur.", "Taciz veya uygunsuz davranışlara karşı şikayette bulunulabilir.", "Tüm raporlar doğrulandıktan sonra gerekli işlemler yapılır.", "Kural ihlalleri Content Removal, Account Restriction veya Account Suspension ile sonuçlanabilir."] },
+                    { id: "security", num: "6", title: "Hesap Güvenliği ve Çocuk Güvenliği", rules: ["Güçlü şifre kullanılması ve giriş bilgilerinin gizli tutulması önerilir.", "MicroTube, reşit olmayanları tehlikeye atan her türlü Content içeriğini kesinlikle yasaklar.", "Şüpheli giriş denemeleri otomatik güvenlik doğrulamasını tetikleyebilir.", "Yetkisiz erişim şüphesi durumunda derhal bildirim yapılmalıdır."] },
+                    { id: "updates", num: "7", title: "Politika Güncellemeleri", rules: ["MicroTube bu politikaları dilediği zaman güncelleme hakkını saklı tutar.", "Önemli değişiklikler olduğunda kullanıcılar uygulama içinden bilgilendirilir.", "Güncellemelerden sonra kullanıma devam etmek yeni politikaları kabul ettiğiniz anlamına gelir."] }
+                ]
+            },
+            id: {
+                dir: "ltr",
+                pageTitle: "Kebijakan Resmi MicroTube",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "Apakah ini membantu Anda?",
+                fbYes: "Ya (Yes)",
+                fbNo: "Tidak (No)",
+                fbLabel: "Mohon beri tahu alasannya:",
+                fbPlaceholder: "Tulis alasan Anda di sini...",
+                fbSubmit: "Kirim Masukan",
+                fbThanksYes: "Terima kasih atas masukan Anda!",
+                fbThanksNo: "Masukan Anda telah dikirim. Terima kasih telah membantu kami berkembang!",
+                fbEmptyAlert: "Silakan tulis alasan sebelum mengirim.",
+                sections: [
+                    { id: "privacy", num: "1", title: "Kebijakan Privasi", rules: ["Informasi pribadi pengguna akan digunakan sesuai kebutuhan saja.", "Tidak ada orang lain yang dapat melihat Inbox dan Private Chat pribadi pengguna.", "Informasi pengguna tidak akan dibagikan tanpa izin.", "Profile information dan uploaded content ditampilkan sesuai pengaturan visibility di aplikasi.", "Pengguna memiliki opsi untuk menghapus Account mereka secara permanen.", "Cara pengumpulan, penyimpanan, dan penggunaan data akan dijelaskan secara terbuka.", "Kami tidak menjual data pribadi pengguna kepada pengiklan pihak ketiga."] },
+                    { id: "terms", num: "2", title: "Syarat & Ketentuan", rules: ["Anda harus memiliki Account yang valid untuk menggunakan MicroTube.", "Setiap pengguna bertanggung jawab atas Account dan aktivitasnya sendiri.", "Dilarang keras membuat Fake Account dengan identitas orang lain.", "Dilarang mengakses Account orang lain tanpa izin.", "Fitur aplikasi (Feature) tidak boleh disalahgunakan.", "Dilarang keras mencoba mengganggu operasional normal MicroTube.", "Pengguna wajib mematuhi hukum setempat saat menggunakan platform."] },
+                    { id: "community", num: "3", title: "Pedoman Komunitas", rules: ["Content cabul, melecehkan, dan penuh kebencian dilarang dipublikasikan.", "Dilarang keras menghina, mengancam, atau melecehkan siapa pun.", "Dilarang menipu orang lain dengan menyebarkan informasi palsu.", "Dilarang melakukan Spam atau mengunggah Content mengganggu secara berulang.", "Dilarang mempromosikan aktivitas berbahaya atau ilegal.", "Semua pengguna harus saling menghormati.", "Thumbnail atau judul yang menyesatkan (Clickbait) tidak dianjurkan."] },
+                    { id: "copyright", num: "4", title: "Kebijakan Hak Cipta", rules: ["Anda tidak boleh mengklaim Video, Photo, atau Music milik orang lain.", "Content berhak cipta tidak boleh digunakan tanpa izin resmi.", "Pengguna didorong untuk mempublikasikan Content orisinal.", "Tersedia sistem khusus untuk melaporkan pelanggaran hak cipta.", "Tindakan yang diperlukan akan diambil setelah verifikasi laporan.", "Pelanggaran hak cipta berulang akan mengakibatkan penutupan kanal permanen."] },
+                    { id: "safety", num: "5", title: "Laporan & Keamanan", rules: ["Setiap pengguna dapat melaporkan Account mencurigakan.", "Tersedia opsi untuk melaporkan Videos, Shorts, Posts, dan Comments.", "Pengguna dapat mengajukan keluhan terkait pelecehan atau perilaku tidak pantas.", "Tindakan akan diambil setelah memverifikasi semua laporan.", "Pelanggaran aturan dapat berakibat Content Removal, Account Restriction, atau Account Suspension."] },
+                    { id: "security", num: "6", title: "Keamanan Akun & Perlindungan Anak", rules: ["Gunakan kata sandi kuat dan jaga kerahasiaan data login Anda.", "MicroTube melarang keras segala Content yang membahayakan anak di bawah umur.", "Percobaan login mencurigakan dapat memicu verifikasi keamanan otomatis.", "Segera laporkan jika Anda mencurigai adanya akses tidak sah."] },
+                    { id: "updates", num: "7", title: "Pembaruan Kebijakan", rules: ["MicroTube berhak memperbarui kebijakan ini kapan saja.", "Perubahan besar akan diinformasikan melalui aplikasi.", "Terus menggunakan MicroTube setelah pembaruan berarti Anda menyetujui kebijakan terbaru."] }
+                ]
+            },
+            pt: {
+                dir: "ltr",
+                pageTitle: "Políticas Oficiais do MicroTube",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "Isto foi útil para você?",
+                fbYes: "Sim (Yes)",
+                fbNo: "Não (No)",
+                fbLabel: "Por favor, diga o motivo:",
+                fbPlaceholder: "Escreva seu motivo aqui...",
+                fbSubmit: "Enviar Feedback",
+                fbThanksYes: "Obrigado pelo seu feedback!",
+                fbThanksNo: "Seu feedback foi enviado. Obrigado por nos ajudar a melhorar!",
+                fbEmptyAlert: "Por favor, escreva um motivo antes de enviar.",
+                sections: [
+                    { id: "privacy", num: "1", title: "Política de Privacidade", rules: ["As informações pessoais serão usadas estritamente conforme necessário.", "Ninguém mais pode ver o Inbox pessoal e o Private Chat de um usuário.", "Informações do usuário não serão divulgadas sem permissão.", "Profile information e uploaded content serão exibidos conforme a visibility definida no app.", "Os usuários terão a opção de excluir permanentemente seu próprio Account.", "Será explicado claramente como os dados são coletados, armazenados e usados.", "Não vendemos dados pessoais para anunciantes terceiros."] },
+                    { id: "terms", num: "2", title: "Termos e Condições", rules: ["É necessário ter um Account válido para usar o MicroTube.", "Cada usuário é responsável por seu próprio Account e atividades.", "Criar Fake Account usando a identidade de outra pessoa é estritamente proibido.", "Acessar o Account de outra pessoa sem permissão não é permitido.", "Nenhuma Feature do aplicativo pode ser abusada.", "É proibido tentar interromper ou prejudicar o funcionamento do MicroTube.", "Os usuários devem cumprir as leis locais ao usar a plataforma."] },
+                    { id: "community", num: "3", title: "Diretrizes da Comunidade", rules: ["Content obsceno, de assédio ou ódio não deve ser publicado.", "Insultar, ameaçar ou assediar alguém é estritamente proibido.", "Enganar outras pessoas espalhando informações falsas não é permitido.", "Spam ou postagens repetitivas de Content irritante são proibidos.", "Promover atividades perigosas ou ilegais é estritamente proibido.", "Todos os usuários devem respeitar uns aos outros.", "Miniaturas ou títulos enganosos (Clickbait) são desencorajados."] },
+                    { id: "copyright", num: "4", title: "Política de Direitos Autorais", rules: ["Você não pode reivindicar Video, Photo ou Music de terceiros como seu.", "Content protegido por direitos autorais não pode ser usado sem permissão.", "Incentivamos a publicação de Content original.", "Haverá um sistema dedicado para denunciar violações de direitos autorais.", "As medidas necessárias serão tomadas após verificação das denúncias.", "Violações repetidas resultarão no encerramento permanente do canal."] },
+                    { id: "safety", num: "5", title: "Denúncia e Segurança", rules: ["Qualquer usuário pode denunciar Account suspeitos.", "Haverá opções para denunciar Videos, Shorts, Posts e Comments.", "É possível denunciar assédio ou comportamento inadequado.", "Medidas serão tomadas após a verificação de todas as denúncias.", "Violações podem resultar em Content Removal, Account Restriction ou Account Suspension."] },
+                    { id: "security", num: "6", title: "Segurança da Conta e Proteção Infantil", rules: ["Recomenda-se usar senhas fortes e manter credenciais privadas.", "O MicroTube proíbe estritamente qualquer Content que explore menores.", "Tentativas de login suspeitas podem acionar verificação de segurança.", "Denuncie imediatamente caso suspeite de acesso não autorizado."] },
+                    { id: "updates", num: "7", title: "Atualizações de Políticas", rules: ["O MicroTube reserva-se o direito de atualizar estas políticas a qualquer momento.", "Usuários serão notificados no app sobre grandes alterações.", "Continuar usando o app após atualizações indica concordância com as novas regras."] }
+                ]
+            },
+            es: {
+                dir: "ltr",
+                pageTitle: "Políticas Oficiales de MicroTube",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "¿Te resultó útil esta información?",
+                fbYes: "Sí (Yes)",
+                fbNo: "No",
+                fbLabel: "Por favor indícanos el motivo:",
+                fbPlaceholder: "Escribe tu motivo aquí...",
+                fbSubmit: "Enviar comentario",
+                fbThanksYes: "¡Gracias por tu comentario!",
+                fbThanksNo: "Tu comentario ha sido enviado. ¡Gracias por ayudarnos a mejorar!",
+                fbEmptyAlert: "Por favor escribe un motivo antes de enviar.",
+                sections: [
+                    { id: "privacy", num: "1", title: "Política de Privacidad", rules: ["La información personal de los usuarios se utilizará estrictamente según sea necesario.", "Nadie más puede ver el Inbox personal ni el Private Chat de un usuario.", "La información del usuario no se divulgará ni compartirá sin permiso.", "La Profile information y el uploaded content se mostrarán según la visibility definida en la app.", "Los usuarios tendrán la opción de eliminar permanentemente su propio Account.", "Se comunicará claramente cómo se recopilan, almacenan y usan los datos necesarios.", "No vendemos datos personales de usuarios a anunciantes de terceros."] },
+                    { id: "terms", num: "2", title: "Términos y Condiciones", rules: ["Debes tener un Account válido para usar MicroTube.", "Cada usuario es responsable de su propio Account y sus actividades.", "Está estrictamente prohibido crear Fake Account usando la identidad de otra persona.", "No se permite acceder al Account de otra persona sin permiso.", "Ninguna Feature de la app debe ser mal utilizada o abusada.", "Está prohibido intentar interrumpir o dañar el funcionamiento normal de MicroTube.", "Los usuarios deben cumplir las leyes locales al usar la plataforma."] },
+                    { id: "community", num: "3", title: "Normas de la Comunidad", rules: ["No debe publicarse Content obsceno, acosador o de odio.", "Está estrictamente prohibido insultar, amenazar o acosar a alguien.", "No se permite engañar a otros difundiendo información falsa.", "Está prohibido hacer Spam o publicar repetidamente Content molesto similar.", "Está prohibido promover actividades peligrosas o ilegales.", "Todos los usuarios deben respetarse mutuamente.", "Se desaconsejan las miniaturas o títulos engañosos (Clickbait)."] },
+                    { id: "copyright", num: "4", title: "Política de Derechos de Autor", rules: ["No puedes reclamar como propio el Video, Photo o Music de otra persona.", "No se puede usar Content protegido por derechos de autor sin el permiso adecuado.", "Se anima a los usuarios a publicar Content original creado por ellos mismos.", "Habrá un sistema dedicado para reportar infracciones de derechos de autor.", "Se tomarán las medidas necesarias tras verificar las quejas reportadas.", "Las infracciones reiteradas de derechos de autor llevarán al cierre permanente del canal."] },
+                    { id: "safety", num: "5", title: "Reportes y Seguridad", rules: ["Cada usuario puede reportar Account sospechosos.", "Habrá opciones para reportar Videos, Shorts, Posts y Comments.", "Los usuarios pueden presentar quejas contra el acoso o conductas inapropiadas.", "Se tomarán las medidas necesarias tras verificar todos los reportes.", "Incumplir las normas puede resultar en Content Removal, Account Restriction o Account Suspension."] },
+                    { id: "security", num: "6", title: "Seguridad de Cuenta y Protección Infantil", rules: ["Se aconseja usar contraseñas seguras y mantener privados los datos de acceso.", "MicroTube prohíbe estrictamente cualquier Content que ponga en peligro o explote a menores.", "Los intentos de inicio de sesión sospechosos pueden activar verificación de seguridad.", "Los usuarios deben reportar de inmediato si sospechan acceso no autorizado a su cuenta."] },
+                    { id: "updates", num: "7", title: "Actualizaciones de Políticas", rules: ["MicroTube se reserva el derecho de actualizar o modificar estas políticas en cualquier momento.", "Se notificará dentro de la app cuando ocurran cambios importantes en las políticas.", "Seguir usando MicroTube tras las actualizaciones significa que aceptas las políticas revisadas."] }
+                ]
+            },
+            fr: {
+                dir: "ltr",
+                pageTitle: "Politiques Officielles de MicroTube",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "Cela vous a-t-il été utile ?",
+                fbYes: "Oui (Yes)",
+                fbNo: "Non (No)",
+                fbLabel: "Veuillez nous indiquer la raison :",
+                fbPlaceholder: "Écrivez votre raison ici...",
+                fbSubmit: "Envoyer l'avis",
+                fbThanksYes: "Merci pour votre retour !",
+                fbThanksNo: "Votre avis a bien été envoyé. Merci de nous aider à nous améliorer !",
+                fbEmptyAlert: "Veuillez écrire une raison avant d'envoyer.",
+                sections: [
+                    { id: "privacy", num: "1", title: "Politique de Confidentialité", rules: ["Les informations personnelles des utilisateurs seront utilisées uniquement si nécessaire.", "Personne d'autre ne peut consulter l'Inbox personnel et le Private Chat d'un utilisateur.", "Les informations de l'utilisateur ne seront pas divulguées sans autorisation.", "Les Profile information et uploaded content s'afficheront selon la visibility définie dans l'app.", "Les utilisateurs auront la possibilité de supprimer définitivement leur propre Account.", "La collecte, le stockage et l'utilisation des données nécessaires seront clairement expliqués.", "Nous ne vendons pas les données personnelles des utilisateurs à des régies publicitaires tierces."] },
+                    { id: "terms", num: "2", title: "Conditions Générales", rules: ["Vous devez disposer d'un Account valide pour utiliser MicroTube.", "Chaque utilisateur est responsable de son propre Account et de ses activités.", "La création de Fake Account usurpant l'identité d'autrui est strictement interdite.", "L'accès au Account d'une autre personne sans autorisation n'est pas autorisé.", "Aucune Feature de l'application ne doit être détournée ou utilisée de manière abusive.", "Il est strictement interdit de perturber ou nuire au fonctionnement normal de MicroTube.", "Les utilisateurs doivent respecter les lois locales lors de l'utilisation de la plateforme."] },
+                    { id: "community", num: "3", title: "Règles de la Communauté", rules: ["Aucun Content obscène, harcelant ou haineux ne doit être publié.", "Il est strictement interdit d'insulter, menacer ou harceler qui que ce soit.", "Il est interdit de tromper autrui en diffusant de fausses informations.", "Le Spam ou la publication répétée de Content gênant similaire est interdit.", "La promotion d'activités dangereuses ou illégales est strictement interdite.", "Tous les utilisateurs doivent se respecter mutuellement.", "Les miniatures ou titres trompeurs (Clickbait) sont déconseillés."] },
+                    { id: "copyright", num: "4", title: "Politique de Droit d'Auteur", rules: ["Vous ne pouvez pas revendiquer comme vôtre la Video, Photo ou Music d'autrui.", "Le Content protégé par le droit d'auteur ne peut être utilisé sans autorisation.", "Les utilisateurs sont encouragés à publier du Content original qu'ils ont créé.", "Un système dédié permettra de signaler les atteintes aux droits d'auteur.", "Les mesures nécessaires seront prises après vérification des signalements.", "Des violations répétées du droit d'auteur entraîneront la fermeture définitive de la chaîne."] },
+                    { id: "safety", num: "5", title: "Signalement et Sécurité", rules: ["Chaque utilisateur peut signaler un Account suspect.", "Des options permettront de signaler Videos, Shorts, Posts et Comments.", "Les utilisateurs peuvent déposer plainte contre le harcèlement ou un comportement inapproprié.", "Les mesures nécessaires seront prises après vérification de tous les signalements.", "Le non-respect des règles peut entraîner Content Removal, Account Restriction ou Account Suspension."] },
+                    { id: "security", num: "6", title: "Sécurité du Compte et Protection des Mineurs", rules: ["Il est conseillé d'utiliser des mots de passe forts et de garder ses identifiants secrets.", "MicroTube interdit strictement tout Content mettant en danger ou exploitant des mineurs.", "Des tentatives de connexion suspectes peuvent déclencher une vérification de sécurité.", "Les utilisateurs doivent signaler immédiatement tout accès non autorisé suspecté."] },
+                    { id: "updates", num: "7", title: "Mises à Jour des Politiques", rules: ["MicroTube se réserve le droit de mettre à jour ou modifier ces politiques à tout moment.", "Les utilisateurs seront informés dans l'application lors de changements majeurs.", "Continuer à utiliser MicroTube après une mise à jour vaut acceptation des nouvelles règles."] }
+                ]
+            },
+            de: {
+                dir: "ltr",
+                pageTitle: "Offizielle MicroTube-Richtlinien",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "War das hilfreich für Sie?",
+                fbYes: "Ja (Yes)",
+                fbNo: "Nein (No)",
+                fbLabel: "Bitte nennen Sie uns den Grund:",
+                fbPlaceholder: "Schreiben Sie hier Ihren Grund...",
+                fbSubmit: "Feedback senden",
+                fbThanksYes: "Vielen Dank für Ihr Feedback!",
+                fbThanksNo: "Ihr Feedback wurde gesendet. Danke, dass Sie uns helfen, besser zu werden!",
+                fbEmptyAlert: "Bitte geben Sie vor dem Absenden einen Grund ein.",
+                sections: [
+                    { id: "privacy", num: "1", title: "Datenschutzrichtlinie", rules: ["Personenbezogene Daten werden streng nach Bedarf verwendet.", "Niemand sonst kann das persönliche Inbox und den Private Chat eines Nutzers einsehen.", "Nutzerdaten werden ohne Erlaubnis nicht offengelegt oder geteilt.", "Profile information und uploaded content werden gemäß der in der App festgelegten visibility angezeigt.", "Nutzer haben die Möglichkeit, ihren eigenen Account dauerhaft zu löschen.", "Es wird klar mitgeteilt, wie benötigte Daten erfasst, gespeichert und genutzt werden.", "Wir verkaufen keine personenbezogenen Nutzerdaten an Drittanbieter-Werbetreibende."] },
+                    { id: "terms", num: "2", title: "Nutzungsbedingungen", rules: ["Für die Nutzung von MicroTube ist ein gültiger Account erforderlich.", "Jeder Nutzer ist für seinen eigenen Account und seine Aktivitäten verantwortlich.", "Das Erstellen von Fake Account unter fremder Identität ist streng verboten.", "Der Zugriff auf den Account einer anderen Person ohne Erlaubnis ist nicht erlaubt.", "Keine Feature der App darf missbraucht werden.", "Versuche, den normalen Betrieb von MicroTube zu stören, sind streng untersagt.", "Nutzer müssen bei der Nutzung der Plattform lokale Gesetze einhalten."] },
+                    { id: "community", num: "3", title: "Community-Richtlinien", rules: ["Obszöne, belästigende und hasserfüllte Content dürfen nicht veröffentlicht werden.", "Das Beleidigen, Bedrohen oder Belästigen anderer ist streng verboten.", "Das Täuschen anderer durch falsche Informationen ist nicht erlaubt.", "Spam oder wiederholtes Posten ähnlicher störender Content ist verboten.", "Die Förderung gefährlicher oder illegaler Aktivitäten ist streng untersagt.", "Alle Nutzer müssen einander respektieren.", "Irreführende Thumbnails oder Titel (Clickbait) werden nicht unterstützt."] },
+                    { id: "copyright", num: "4", title: "Urheberrechtsrichtlinie", rules: ["Sie können fremde Video, Photo oder Music nicht als Ihr eigenes Werk ausgeben.", "Urheberrechtlich geschützte Content dürfen nicht ohne Genehmigung verwendet werden.", "Nutzer werden ermutigt, eigene, originelle Content zu veröffentlichen.", "Es wird ein eigenes System zur Meldung von Urheberrechtsverletzungen bereitgestellt.", "Nach Prüfung gemeldeter Beschwerden werden erforderliche Maßnahmen ergriffen.", "Wiederholte Urheberrechtsverstöße führen zur dauerhaften Sperrung des Kanals."] },
+                    { id: "safety", num: "5", title: "Meldung und Sicherheit", rules: ["Jeder Nutzer kann verdächtige Account melden.", "Es stehen Optionen zum Melden von Videos, Shorts, Posts und Comments zur Verfügung.", "Nutzer können Beschwerden gegen Belästigung oder unangemessenes Verhalten einreichen.", "Nach Prüfung aller Meldungen werden erforderliche Maßnahmen ergriffen.", "Regelverstöße können zu Content Removal, Account Restriction oder Account Suspension führen."] },
+                    { id: "security", num: "6", title: "Kontosicherheit und Jugendschutz", rules: ["Nutzer sollten sichere Passwörter verwenden und Zugangsdaten geheim halten.", "MicroTube verbietet strengstens Content, der Minderjährige gefährdet oder ausbeutet.", "Verdächtige Login-Versuche können eine automatische Sicherheitsprüfung auslösen.", "Nutzer müssen unbefugten Zugriff auf ihr Konto umgehend melden."] },
+                    { id: "updates", num: "7", title: "Richtlinienänderungen", rules: ["MicroTube behält sich das Recht vor, diese Richtlinien jederzeit zu aktualisieren.", "Bei wesentlichen Änderungen werden Nutzer innerhalb der App benachrichtigt.", "Die weitere Nutzung von MicroTube nach Updates gilt als Zustimmung zu den Änderungen."] }
+                ]
+            },
+            ja: {
+                dir: "ltr",
+                pageTitle: "MicroTube 公式ポリシー",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "この情報は役に立ちましたか？",
+                fbYes: "はい (Yes)",
+                fbNo: "いいえ (No)",
+                fbLabel: "理由をお知らせください：",
+                fbPlaceholder: "ここに理由を入力してください...",
+                fbSubmit: "フィードバックを送信",
+                fbThanksYes: "フィードバックありがとうございます！",
+                fbThanksNo: "フィードバックが送信されました。改善にご協力ありがとうございます！",
+                fbEmptyAlert: "送信する前に理由を入力してください。",
+                sections: [
+                    { id: "privacy", num: "1", title: "プライバシーポリシー", rules: ["ユーザーの個人情報は、必要な範囲内で厳格に使用されます。", "他の人がユーザーの個人的な Inbox や Private Chat を見ることはできません。", "許可なくユーザー情報が公開または共有されることはありません。", "Profile information と uploaded content はアプリで設定された visibility に基づいて表示されます。", "ユーザーは自分の Account を完全に削除するオプションを利用できます。", "必要なデータの収集・保存・利用方法は明確に伝えられます。", "ユーザーの個人データを第三者の広告主に販売することはありません。"] },
+                    { id: "terms", num: "2", title: "利用規約", rules: ["MicroTube を利用するには有効な Account が必要です。", "各ユーザーは自身の Account および活動に対して責任を負います。", "他人の身元を使って Fake Account を作成することは固く禁じられています。", "許可なく他人の Account にアクセスすることは認められていません。", "アプリの Feature を悪用または乱用してはなりません。", "MicroTube の正常な運営を妨害または損なう試みは固く禁じられています。", "プラットフォーム利用時は現地の法律に従う必要があります。"] },
+                    { id: "community", num: "3", title: "コミュニティガイドライン", rules: ["わいせつ、嫌がらせ、ヘイトにあたる Content を公開してはなりません。", "他者を侮辱、脅迫、または嫌がらせすることは固く禁じられています。", "虚偽の情報を広めて他人を欺くことは認められていません。", "Spam や迷惑な類似 Content の繰り返し投稿は禁止されています。", "危険または違法な行為を助長することは固く禁じられています。", "すべてのユーザーは互いを尊重しなければなりません。", "誤解を招くサムネイルやタイトル（Clickbait）は推奨されません。"] },
+                    { id: "copyright", num: "4", title: "著作権ポリシー", rules: ["他人の Video、Photo、Music を自分のものとして主張することはできません。", "適切な許可なく著作権で保護された Content を使用することはできません。", "ユーザーが自分で作成したオリジナル Content を公開することを推奨します。", "著作権侵害を報告するための専用システムが用意されます。", "報告された苦情を確認した後、必要な措置が講じられます。", "著作権侵害を繰り返した場合、チャンネルは永久停止となります。"] },
+                    { id: "safety", num: "5", title: "報告と安全性", rules: ["すべてのユーザーが不審な Account を報告できます。", "Videos、Shorts、Posts、Comments を報告するオプションが用意されます。", "嫌がらせや不適切な行為に対して苦情を申し立てることができます。", "すべての報告を確認した後、必要な措置が講じられます。", "規約違反は Content Removal、Account Restriction、または Account Suspension につながることがあります。"] },
+                    { id: "security", num: "6", title: "アカウントセキュリティと児童保護", rules: ["強力なパスワードを使用し、ログイン情報を非公開に保つことをお勧めします。", "MicroTube は未成年者を危険にさらす、または搾取する Content を固く禁じます。", "不審なログイン試行により自動セキュリティ確認が作動する場合があります。", "アカウントへの不正アクセスが疑われる場合は直ちに報告してください。"] },
+                    { id: "updates", num: "7", title: "ポリシーの更新と変更", rules: ["MicroTube はいつでもこれらのポリシーを更新または変更する権利を留保します。", "ポリシーに大きな変更があった場合はアプリ内でお知らせします。", "更新後も MicroTube を継続利用することで、改訂されたポリシーに同意したものとみなされます。"] }
+                ]
+            },
+            ko: {
+                dir: "ltr",
+                pageTitle: "MicroTube 공식 정책",
+                author: "From Talha",
+                tagline: "Watch • Create • Connect",
+                fbQuestion: "이 정보가 도움이 되셨나요?",
+                fbYes: "예 (Yes)",
+                fbNo: "아니요 (No)",
+                fbLabel: "이유를 알려주세요:",
+                fbPlaceholder: "여기에 이유를 작성하세요...",
+                fbSubmit: "피드백 보내기",
+                fbThanksYes: "피드백을 보내주셔서 감사합니다!",
+                fbThanksNo: "피드백이 제출되었습니다. 개선에 도움을 주셔서 감사합니다!",
+                fbEmptyAlert: "제출하기 전에 이유를 작성해 주세요.",
+                sections: [
+                    { id: "privacy", num: "1", title: "개인정보 처리방침", rules: ["사용자의 개인정보는 필요한 경우에만 엄격하게 사용됩니다.", "다른 사람은 사용자의 개인 Inbox 및 Private Chat을 볼 수 없습니다.", "사용자 정보는 허가 없이 공개되거나 공유되지 않습니다.", "Profile information 및 uploaded content는 앱의 visibility 설정에 따라 표시됩니다.", "사용자는 자신의 Account를 영구적으로 삭제할 수 있습니다.", "필수 데이터의 수집, 저장 및 사용 방식은 명확하게 안내됩니다.", "사용자 개인 데이터를 제3자 광고주에게 판매하지 않습니다."] },
+                    { id: "terms", num: "2", title: "이용약관", rules: ["MicroTube를 사용하려면 유효한 Account가 있어야 합니다.", "모든 사용자는 자신의 Account 및 활동에 대해 책임집니다.", "타인의 신원을 도용하여 Fake Account를 만드는 것은 엄격히 금지됩니다.", "허가 없이 타인의 Account에 접근하는 것은 허용되지 않습니다.", "앱의 Feature를 오용하거나 남용해서는 안 됩니다.", "MicroTube의 정상적인 운영을 방해하려는 시도는 엄격히 금지됩니다.", "플랫폼 이용 시 현지 법률을 준수해야 합니다."] },
+                    { id: "community", num: "3", title: "커뮤니티 가이드라인", rules: ["음란, 괴롭힘 및 혐오 Content는 게시해서는 안 됩니다.", "타인을 모욕, 위협 또는 괴롭히는 행위는 엄격히 금지됩니다.", "허위 정보를 퍼뜨려 타인을 속이는 행위는 허용되지 않습니다.", "Spam 또는 유사한 불쾌한 Content를 반복 게시하는 것은 금지됩니다.", "위험하거나 불법적인 활동을 조장하는 것은 엄격히 금지됩니다.", "모든 사용자는 서로 존중해야 합니다.", "오해의 소지가 있는 썸네일이나 제목(Clickbait)은 권장되지 않습니다."] },
+                    { id: "copyright", num: "4", title: "저작권 정책", rules: ["타인의 Video, Photo 또는 Music을 자신의 것이라고 주장할 수 없습니다.", "적절한 허가 없이 저작권 보호 Content를 사용할 수 없습니다.", "직접 제작한 오리지널 Content 게시를 권장합니다.", "저작권 침해를 신고할 수 있는 전용 시스템이 제공됩니다.", "신고 내용을 확인한 후 필요한 조치를 취합니다.", "반복적인 저작권 위반 시 채널이 영구 정지됩니다."] },
+                    { id: "safety", num: "5", title: "신고 및 안전", rules: ["모든 사용자는 의심스러운 Account를 신고할 수 있습니다.", "Videos, Shorts, Posts 및 Comments를 신고할 수 있는 옵션이 제공됩니다.", "괴롭힘이나 부적절한 행동에 대해 신고할 수 있습니다.", "모든 신고를 확인한 후 필요한 조치를 취합니다.", "규정 위반 시 Content Removal, Account Restriction 또는 Account Suspension이 적용될 수 있습니다."] },
+                    { id: "security", num: "6", title: "계정 보안 및 아동 보호", rules: ["강력한 비밀번호를 사용하고 로그인 정보를 비공개로 유지하는 것이 좋습니다.", "MicroTube는 미성년자를 위험에 빠뜨리거나 착취하는 모든 Content를 엄격히 금지합니다.", "의심스러운 로그인 시도는 자동 보안 확인을 트리거할 수 있습니다.", "무단 접근이 의심되는 경우 즉시 신고해야 합니다."] },
+                    { id: "updates", num: "7", title: "정책 업데이트", rules: ["MicroTube는 언제든지 본 정책을 업데이트하거나 수정할 권리를 보유합니다.", "중요한 변경 사항이 있을 경우 앱 내에서 사용자에게 공지됩니다.", "업데이트 후 계속 사용하면 변경된 정책에 동의한 것으로 간주됩니다."] }
+                ]
+            }
+        };
+
+        function _0xRenderLangList(filter = '') {
+            const listEl = document.getElementById('lang-list');
+            const emptyEl = document.getElementById('lang-empty');
+            const q = filter.trim().toLowerCase();
+            listEl.innerHTML = '';
+
+            const filtered = _0xLangMeta.filter(item =>
+                item.label.toLowerCase().includes(q) ||
+                item.keywords.toLowerCase().includes(q) ||
+                item.code.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                emptyEl.style.display = 'block';
+                return;
+            }
+            emptyEl.style.display = 'none';
+
+            filtered.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'lang-item' + (item.code === _0xLang ? ' active' : '');
+                li.innerHTML = `<span>${item.label}</span>${item.code === _0xLang ? '<span>✓</span>' : ''}`;
+                li.onclick = () => {
+                    _0x4a2(item.code);
+                    _0xCloseMenu();
+                };
+                listEl.appendChild(li);
+            });
+        }
+
+        function _0xToggleMenu() {
+            const menu = document.getElementById('lang-menu');
+            const trigger = document.getElementById('lang-trigger');
+            const isOpen = menu.classList.contains('show');
+            if (isOpen) {
+                _0xCloseMenu();
+            } else {
+                menu.classList.add('show');
+                trigger.classList.add('open');
+                const searchInput = document.getElementById('lang-search');
+                searchInput.value = '';
+                _0xRenderLangList('');
+                setTimeout(() => searchInput.focus(), 50);
+            }
+        }
+
+        function _0xCloseMenu() {
+            document.getElementById('lang-menu').classList.remove('show');
+            document.getElementById('lang-trigger').classList.remove('open');
+        }
+
+        function _0xFilterLang() {
+            const val = document.getElementById('lang-search').value;
+            _0xRenderLangList(val);
+        }
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('lang-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                _0xCloseMenu();
+            }
+        });
+
+        function _0xUpdateFbUI() {
+            const d = _0x1f9[_0xLang];
+            document.getElementById('fb-question').textContent = d.fbQuestion;
+            document.getElementById('fb-yes').textContent = d.fbYes;
+            document.getElementById('fb-no').textContent = d.fbNo;
+            document.getElementById('fb-label').textContent = d.fbLabel;
+            document.getElementById('fb-reason').placeholder = d.fbPlaceholder;
+            document.getElementById('fb-submit-btn').textContent = d.fbSubmit;
+
+            const resEl = document.getElementById('fb-result');
+            if (_0xFbState === 'done_yes') {
+                resEl.textContent = d.fbThanksYes;
+            } else if (_0xFbState === 'done_no') {
+                resEl.textContent = d.fbThanksNo;
+            }
+        }
+
+        function _0xFbYes() {
+            _0xFbState = 'done_yes';
+            document.getElementById('fb-buttons').style.display = 'none';
+            document.getElementById('fb-form').style.display = 'none';
+            const resEl = document.getElementById('fb-result');
+            resEl.textContent = _0x1f9[_0xLang].fbThanksYes;
+            resEl.style.display = 'block';
+        }
+
+        function _0xFbNo() {
+            _0xFbState = 'no_form';
+            document.getElementById('fb-buttons').style.display = 'none';
+            document.getElementById('fb-form').style.display = 'block';
+        }
+
+        function _0xFbSubmit() {
+            const val = document.getElementById('fb-reason').value.trim();
+            if (!val) {
+                alert(_0x1f9[_0xLang].fbEmptyAlert);
+                return;
+            }
+            _0xFbState = 'done_no';
+            document.getElementById('fb-form').style.display = 'none';
+            const resEl = document.getElementById('fb-result');
+            resEl.textContent = _0x1f9[_0xLang].fbThanksNo;
+            resEl.style.display = 'block';
+        }
+
+        function _0x4a2(l) {
+            if (!_0x1f9[l]) l = 'en';
+            _0xLang = l;
+            const d = _0x1f9[l];
+            const meta = _0xLangMeta.find(m => m.code === l);
+
+            if (meta) {
+                document.getElementById('selected-lang-text').textContent = meta.label;
+            }
+            document.documentElement.lang = l === 'zh' ? 'zh-CN' : l;
+            document.documentElement.dir = d.dir || 'ltr';
+
+            document.getElementById('page-title').textContent = d.pageTitle;
+            document.getElementById('author-top').textContent = d.author;
+            document.getElementById('footer-tagline').textContent = d.tagline;
+            document.getElementById('footer-credit').textContent = d.author;
+
+            const navContainer = document.getElementById('quick-nav');
+            navContainer.innerHTML = '';
+            d.sections.forEach(s => {
+                const link = document.createElement('a');
+                link.href = `#${s.id}`;
+                link.textContent = s.title.split('(')[0].trim();
+                navContainer.appendChild(link);
+            });
+
+            const c = document.getElementById('policies-container');
+            c.innerHTML = '';
+            d.sections.forEach(s => {
+                const a = document.createElement('article');
+                a.className = 'policy-card';
+                a.id = s.id;
+                a.innerHTML = `<div class="policy-header"><div class="section-number">${s.num}</div><h3>${s.title}</h3></div><ol class="policy-list">${s.rules.map(r => `<li>${r}</li>`).join('')}</ol>`;
+                c.appendChild(a);
+            });
+
+            _0xUpdateFbUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => _0x4a2('en'));
+    </script>
+</body>
+</html>
